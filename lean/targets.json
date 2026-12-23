@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c3a80ea2437b1e7fdc1b8b531f3619968579bda0970e679571593a5708d0766b",
-      "source": {
-        "revision": "83fa4e7d0236d34e0ebef2c6cdea17cc37379f48",
-        "path": "README.md",
-        "sha256": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b",
-        "authors": [
-          "Pankaj Ladhe"
-        ],
-        "locator": "OEIS A401787, revision 9, lines 2 to 7, list and exceptional indices, line 8, finite range, and line 13, third interval",
-        "prior_credit": "Pankaj Ladhe gave the values, example and finite ranges in A401787. Shubham, Saloni and Pankaj Ladhe discuss the counts in their joint paper."
-      },
       "reading": {
         "en": {
           "statement": "Call $p$ a start if $p,p+2,p+6,p+8$ are all prime. List the starts in increasing order as $p_1,p_2,\\ldots$ for as long as they exist, beginning with $5,11,101,191,821$. For each existing $p_n$ define\n$$a(n)=\\#\\{q:q\\text{ is a start},\\ p_n+8<q<2(p_n+8)\\}.$$\n\nFor $1\\le n\\le102950$ the start $p_n$ exists and\n$$a(n)=0\\iff n\\in\\{1,2,4\\},\\qquad a(n)=1\\iff n\\in\\{3,5,10,11\\}.$$\nThe values from $a(1)$ to $a(71)$ in order are\n\n$(0,0,1,0,1,2,3,2,2,1,1)$\n\n$(5,9,8,7,7,7,6,5,4,4,3)$\n\n$(5,6,10,13,13,15,14,14,14,13,13)$\n\n$(12,11,13,14,14,15,15,15,14,15,20)$\n\n$(22,26,26,25,26,31,32,31,36,35,38)$\n\n$(39,44,43,43,43,44,44,43,44,45,46)$\n\n$(46,47,46,47,46)$\n\nFor $n=3$ the start is $101$, the top member is $109$, its double is $218$, and the open interval $(109,218)$ contains just the start $191$.",
@@ -35,7 +23,43 @@
           "title": "前 102950 个素数四元组区间中首项个数为零或一的情形",
           "value": "这些下标精确区分空区间和只有一个首项的区间。单凭非空结论无法确定哪些区间只有一个首项，也无法确定各项初值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The finite assertion checks each indexed start itself so a missing rank cannot be filled by a default value. Natural rank zero corresponds to the first quadruplet. Both classifications are biconditionals over the same inclusive range.",
+        "correspondence": {
+          "conclusion": "The full initial list, the two exceptional sets and the third interval with its unique start.",
+          "correspondence": "Filtering natural numbers below twice the top member gives the strict upper endpoint. The filter uses a strict lower endpoint and simultaneous primality of the four offsets. Each starting integer contributes at most once. The finite assertion checks each indexed start itself so a missing rank cannot be filled by a default value. Natural rank zero corresponds to the first quadruplet. Both classifications are biconditionals over the same inclusive range.",
+          "definitions": "The index begins at $1$. Only the first member $q$ of a counted quadruplet must lie in the open interval. No upper bound is imposed on $q+8$ separately.",
+          "hypotheses": "The classifications range over indices one through 102950.",
+          "reviewer": "site-review-wdNhEi_JjD2uuqMdsbljoqHOCFinjArYO3rX4aALqfU",
+          "scope": "The finite assertion checks each indexed start itself so a missing rank cannot be filled by a default value. Natural rank zero corresponds to the first quadruplet. Both classifications are biconditionals over the same inclusive range.",
+          "source_statement": "Call $p$ a start if $p,p+2,p+6,p+8$ are all prime. List the starts in increasing order as $p_1,p_2,\\ldots$ for as long as they exist, beginning with $5,11,101,191,821$. For each existing $p_n$ define\n$$a(n)=\\#\\{q:q\\text{ is a start},\\ p_n+8<q<2(p_n+8)\\}.$$\n\nFor $1\\le n\\le102950$ the start $p_n$ exists and\n$$a(n)=0\\iff n\\in\\{1,2,4\\},\\qquad a(n)=1\\iff n\\in\\{3,5,10,11\\}.$$\nThe values from $a(1)$ to $a(71)$ in order are\n\n$(0,0,1,0,1,2,3,2,2,1,1)$\n\n$(5,9,8,7,7,7,6,5,4,4,3)$\n\n$(5,6,10,13,13,15,14,14,14,13,13)$\n\n$(12,11,13,14,14,15,15,15,14,15,20)$\n\n$(22,26,26,25,26,31,32,31,36,35,38)$\n\n$(39,44,43,43,43,44,44,43,44,45,46)$\n\n$(46,47,46,47,46)$\n\nFor $n=3$ the start is $101$, the top member is $109$, its double is $218$, and the open interval $(109,218)$ contains just the start $191$."
+        },
+        "dependencies": "Natural primes, strict inequalities, finite counts and ordered natural ranks.",
+        "domains": "The index begins at $1$. Only the first member $q$ of a counted quadruplet must lie in the open interval. No upper bound is imposed on $q+8$ separately.",
+        "evidence": {
+          "audit_sha256": "71dc8478394357014b6ab58065fb22f450c001d2c382f1174068d055f9e56829",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8af0e72d97aa94ce3de6d774b6009e8edf7802ae6e086e0ddb47cec8a87b757"
+        },
+        "nonvacuity": "The first input gives an empty interval. The third input has just one start in its interval.",
+        "preparer": "site-publication-83fa4e7d0236d34e0ebef2c6cdea17cc37379f48",
+        "reviewer": "site-review-wdNhEi_JjD2uuqMdsbljoqHOCFinjArYO3rX4aALqfU",
+        "source_sha256": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b",
+        "target_digest": "c3a80ea2437b1e7fdc1b8b531f3619968579bda0970e679571593a5708d0766b"
+      },
+      "source": {
+        "authors": [
+          "Pankaj Ladhe"
+        ],
+        "locator": "OEIS A401787, revision 9, lines 2 to 7, list and exceptional indices, line 8, finite range, and line 13, third interval",
+        "path": "README.md",
+        "prior_credit": "Pankaj Ladhe gave the values, example and finite ranges in A401787. Shubham, Saloni and Pankaj Ladhe discuss the counts in their joint paper.",
+        "revision": "83fa4e7d0236d34e0ebef2c6cdea17cc37379f48",
+        "sha256": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b"
+      },
+      "state": "ready",
+      "target_digest": "c3a80ea2437b1e7fdc1b8b531f3619968579bda0970e679571593a5708d0766b"
     }
   }
 }

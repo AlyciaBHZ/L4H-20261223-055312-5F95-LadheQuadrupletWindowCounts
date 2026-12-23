@@ -1,0 +1,171 @@
+{
+  "clauses": [
+    {
+      "excerpt": "prime quadruplets (q, q+2, q+6, q+8)",
+      "id": "start",
+      "lean_fragment": "Nat.Prime q ∧ Nat.Prime (q + 2) ∧ Nat.Prime (q + 6) ∧ Nat.Prime (q + 8)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strictly between p+8 and 2*(p+8)",
+      "id": "upper",
+      "lean_fragment": "Finset.range (2 * (p + 8))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q strictly between p+8 and 2*(p+8)",
+      "id": "lower",
+      "lean_fragment": "p + 8 < q ∧ quadStart q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p = A007530(n)",
+      "id": "index",
+      "lean_fragment": "Nat.nth quadStart (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is the number",
+      "id": "count",
+      "lean_fragment": "(quadWindow (quadAt n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for no other n <= 102950",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → n ≤ 102950 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A007530(n)",
+      "id": "rank",
+      "lean_fragment": "quadStart (quadAt n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 0 for n = 1, 2, 4",
+      "id": "zeros",
+      "lean_fragment": "windowCount n = 0 ↔ n ∈ [1, 2, 4]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 1 for n = 3, 5, 10, 11",
+      "id": "ones",
+      "lean_fragment": "windowCount n = 1 ↔ n ∈ [3, 5, 10, 11]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,0,1,0,1,2,3,2,2,1,1,5,9,8,7,7,7,6,5,4,4,3,5,6,10,13,13,15,14,14,14,",
+      "id": "prefix",
+      "lean_fragment": "(List.range 71).map (fun k => windowCount (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,0,1,0,1,2,3,2,2,1,1,5,9,8,7,7,7,6,5,4,4,3,5,6,10,13,13,15,14,14,14,",
+      "id": "first",
+      "lean_fragment": "0,0,1,0,1,2,3,2,2,1,1,5,9,8,7,7,7,6,5,4,4,3,5,6,10,13,13,15,14,14,14,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "13,13,12,11,13,14,14,15,15,15,14,15,20,22,26,26,25,26,31,32,31,36,35,",
+      "id": "second",
+      "lean_fragment": "13,13,12,11,13,14,14,15,15,15,14,15,20,22,26,26,25,26,31,32,31,36,35,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "38,39,44,43,43,43,44,44,43,44,45,46,46,47,46,47,46",
+      "id": "last",
+      "lean_fragment": "38,39,44,43,43,43,44,44,43,44,45,46,46,47,46,47,46",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For n = 3, p = 101",
+      "id": "third",
+      "lean_fragment": "quadAt 3 = 101",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "largest member is 109",
+      "id": "top",
+      "lean_fragment": "quadAt 3 + 8 = 109",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "twice that is 218",
+      "id": "twice",
+      "lean_fragment": "2 * (quadAt 3 + 8) = 218",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the only quadruplet whose first member lies strictly between 109 and 218 starts at 191",
+      "id": "example",
+      "lean_fragment": "quadWindow (quadAt 3) = {191}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-83fa4e7d0236d34e0ebef2c6cdea17cc37379f48",
+  "reading": {
+    "en": {
+      "contribution": "The exact exceptional indices distinguish an empty interval from a singleton. Positivity alone leaves the singleton list and the initial values undetermined.",
+      "credit": "Pankaj Ladhe gave the values, example and finite ranges in A401787. Shubham, Saloni and Pankaj Ladhe discuss the counts in their joint paper.",
+      "motivation": "Which of the initial intervals contain at most one start?",
+      "statement": "Call $p$ a start if $p,p+2,p+6,p+8$ are all prime. List the starts in increasing order as $p_1,p_2,\\ldots$ for as long as they exist, beginning with $5,11,101,191,821$. For each existing $p_n$ define\n$$a(n)=\\#\\{q:q\\text{ is a start},\\ p_n+8<q<2(p_n+8)\\}.$$\n\nFor $1\\le n\\le102950$ the start $p_n$ exists and\n$$a(n)=0\\iff n\\in\\{1,2,4\\},\\qquad a(n)=1\\iff n\\in\\{3,5,10,11\\}.$$\nThe values from $a(1)$ to $a(71)$ in order are\n\n$(0,0,1,0,1,2,3,2,2,1,1)$\n\n$(5,9,8,7,7,7,6,5,4,4,3)$\n\n$(5,6,10,13,13,15,14,14,14,13,13)$\n\n$(12,11,13,14,14,15,15,15,14,15,20)$\n\n$(22,26,26,25,26,31,32,31,36,35,38)$\n\n$(39,44,43,43,43,44,44,43,44,45,46)$\n\n$(46,47,46,47,46)$\n\nFor $n=3$ the start is $101$, the top member is $109$, its double is $218$, and the open interval $(109,218)$ contains just the start $191$.",
+      "title": "Zero and singleton counts in the first 102950 prime quadruplet intervals"
+    },
+    "zh": {
+      "contribution": "这些下标精确区分空区间和只有一个首项的区间。单凭非空结论无法确定哪些区间只有一个首项，也无法确定各项初值。",
+      "credit": "Pankaj Ladhe 在 A401787 中给出了数表、例子和验证范围。Shubham Ladhe、Saloni Ladhe 和 Pankaj Ladhe 在合著论文中讨论了这些计数。",
+      "motivation": "最初的这些区间中，哪些至多包含一个首项？",
+      "statement": "若 $p,p+2,p+6,p+8$ 均为素数，就称 $p$ 为一个素数四元组的首项。将所有这样的首项按递增顺序编号为 $p_1,p_2,\\ldots$，前五项为 $5,11,101,191,821$。对每个存在的 $p_n$ 定义\n$$a(n)=\\#\\{q:q\\text{ 是首项},\\ p_n+8<q<2(p_n+8)\\}.$$\n\n对 $1\\le n\\le102950$，首项 $p_n$ 存在且\n$$a(n)=0\\iff n\\in\\{1,2,4\\},\\qquad a(n)=1\\iff n\\in\\{3,5,10,11\\}.$$\n按行从左至右、从上至下读，$a(1)$ 至 $a(71)$ 的值依次如下。\n\n$(0,0,1,0,1,2,3,2,2,1,1)$\n\n$(5,9,8,7,7,7,6,5,4,4,3)$\n\n$(5,6,10,13,13,15,14,14,14,13,13)$\n\n$(12,11,13,14,14,15,15,15,14,15,20)$\n\n$(22,26,26,25,26,31,32,31,36,35,38)$\n\n$(39,44,43,43,43,44,44,43,44,45,46)$\n\n$(46,47,46,47,46)$\n\n当 $n=3$ 时，首项为 $101$，末项为 $109$，末项的两倍为 $218$。开区间 $(109,218)$ 中唯一的首项是 $191$。",
+      "title": "前 102950 个素数四元组区间中首项个数为零或一的情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-055312-5F95-LadheQuadrupletWindowCounts",
+  "review_scope": {
+    "boundary_cases": "The finite assertion checks each indexed start itself so a missing rank cannot be filled by a default value. Natural rank zero corresponds to the first quadruplet. Both classifications are biconditionals over the same inclusive range.",
+    "correspondence": {
+      "conclusion": "The full initial list, the two exceptional sets and the third interval with its unique start.",
+      "correspondence": "Filtering natural numbers below twice the top member gives the strict upper endpoint. The filter uses a strict lower endpoint and simultaneous primality of the four offsets. Each starting integer contributes at most once. The finite assertion checks each indexed start itself so a missing rank cannot be filled by a default value. Natural rank zero corresponds to the first quadruplet. Both classifications are biconditionals over the same inclusive range.",
+      "definitions": "The index begins at $1$. Only the first member $q$ of a counted quadruplet must lie in the open interval. No upper bound is imposed on $q+8$ separately.",
+      "hypotheses": "The classifications range over indices one through 102950.",
+      "reviewer": "site-review-wdNhEi_JjD2uuqMdsbljoqHOCFinjArYO3rX4aALqfU",
+      "scope": "The finite assertion checks each indexed start itself so a missing rank cannot be filled by a default value. Natural rank zero corresponds to the first quadruplet. Both classifications are biconditionals over the same inclusive range.",
+      "source_statement": "Call $p$ a start if $p,p+2,p+6,p+8$ are all prime. List the starts in increasing order as $p_1,p_2,\\ldots$ for as long as they exist, beginning with $5,11,101,191,821$. For each existing $p_n$ define\n$$a(n)=\\#\\{q:q\\text{ is a start},\\ p_n+8<q<2(p_n+8)\\}.$$\n\nFor $1\\le n\\le102950$ the start $p_n$ exists and\n$$a(n)=0\\iff n\\in\\{1,2,4\\},\\qquad a(n)=1\\iff n\\in\\{3,5,10,11\\}.$$\nThe values from $a(1)$ to $a(71)$ in order are\n\n$(0,0,1,0,1,2,3,2,2,1,1)$\n\n$(5,9,8,7,7,7,6,5,4,4,3)$\n\n$(5,6,10,13,13,15,14,14,14,13,13)$\n\n$(12,11,13,14,14,15,15,15,14,15,20)$\n\n$(22,26,26,25,26,31,32,31,36,35,38)$\n\n$(39,44,43,43,43,44,44,43,44,45,46)$\n\n$(46,47,46,47,46)$\n\nFor $n=3$ the start is $101$, the top member is $109$, its double is $218$, and the open interval $(109,218)$ contains just the start $191$."
+    },
+    "dependencies": "Natural primes, strict inequalities, finite counts and ordered natural ranks.",
+    "domains": "The index begins at $1$. Only the first member $q$ of a counted quadruplet must lie in the open interval. No upper bound is imposed on $q+8$ separately.",
+    "nonvacuity": "The first input gives an empty interval. The third input has just one start in its interval.",
+    "preparer": "site-publication-83fa4e7d0236d34e0ebef2c6cdea17cc37379f48",
+    "reviewer": "site-review-wdNhEi_JjD2uuqMdsbljoqHOCFinjArYO3rX4aALqfU",
+    "source_sha256": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b",
+    "target_digest": "c3a80ea2437b1e7fdc1b8b531f3619968579bda0970e679571593a5708d0766b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pankaj Ladhe"
+    ],
+    "locator": "OEIS A401787, revision 9, lines 2 to 7, list and exceptional indices, line 8, finite range, and line 13, third interval",
+    "path": "README.md",
+    "prior_credit": "Pankaj Ladhe gave the values, example and finite ranges in A401787. Shubham, Saloni and Pankaj Ladhe discuss the counts in their joint paper.",
+    "revision": "83fa4e7d0236d34e0ebef2c6cdea17cc37379f48",
+    "sha256": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b"
+  },
+  "source_digest": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b",
+  "sources": {
+    "README.md": {
+      "sha256": "c1690d2da72e3729ffc1f1322252363396b421242ff53d35d6b763b504ba294b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.Data.Finset.Card\n\ndef quadStart (q : ℕ) : Prop :=\n  Nat.Prime q ∧ Nat.Prime (q + 2) ∧ Nat.Prime (q + 6) ∧ Nat.Prime (q + 8)\n\nopen scoped Classical\n\nnoncomputable def quadWindow (p : ℕ) : Finset ℕ :=\n  (Finset.range (2 * (p + 8))).filter (fun q => p + 8 < q ∧ quadStart q)\n\nnoncomputable def quadAt (n : ℕ) : ℕ := Nat.nth quadStart (n - 1)\n\nnoncomputable def windowCount (n : ℕ) : ℕ := (quadWindow (quadAt n)).card\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → n ≤ 102950 →\n    quadStart (quadAt n) ∧\n    (windowCount n = 0 ↔ n ∈ [1, 2, 4]) ∧\n    (windowCount n = 1 ↔ n ∈ [3, 5, 10, 11])) ∧\n  (List.range 71).map (fun k => windowCount (k + 1)) =\n    [0,0,1,0,1,2,3,2,2,1,1,5,9,8,7,7,7,6,5,4,4,3,5,6,10,13,13,15,14,14,14,\n     13,13,12,11,13,14,14,15,15,15,14,15,20,22,26,26,25,26,31,32,31,36,35,\n     38,39,44,43,43,43,44,44,43,44,45,46,46,47,46,47,46] ∧\n  quadAt 3 = 101 ∧ quadAt 3 + 8 = 109 ∧ 2 * (quadAt 3 + 8) = 218 ∧\n  quadWindow (quadAt 3) = {191}\n",
+    "state": "preparing",
+    "target_digest": "c3a80ea2437b1e7fdc1b8b531f3619968579bda0970e679571593a5708d0766b"
+  },
+  "target_id": "proposition"
+}
